@@ -28,6 +28,23 @@
   html{scroll-behavior:smooth}
   body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;cursor:none}
 
+  /* DARK SPOTLIGHT */
+  .dark-spotlight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 9997; /* Just below cursor ring */
+    --x: 50%;
+    --y: 50%;
+    -webkit-mask-image: radial-gradient(circle 300px at var(--x) var(--y), rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(circle 300px at var(--x) var(--y), rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+  }
+
   /* CURSOR */
   .cursor{width:8px;height:8px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s}
   .cursor-ring{width:30px;height:30px;border:1.5px solid rgba(91,126,197,0.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.22s ease}
@@ -288,33 +305,11 @@
     .tdiv{display:none}
     .br-btns{flex-direction:column}
   }
-
-  body {
-    background: var(--ink); /* Dark in the back */
-    position: relative;
-    z-index: 0;
-  }
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: var(--white);
-    mask-image: radial-gradient(circle 150px at var(--x, 50vw) var(--y, 50vh), transparent 0%, black 150px);
-    -webkit-mask-image: radial-gradient(circle 150px at var(--x, 50vw) var(--y, 50vh), transparent 0%, black 150px);
-    z-index: -1;
-    pointer-events: none;
-  }
-  .hero, .trust, .ecosystem, .legacy, .team, .creators, .philosophy, footer {
-    background: transparent !important;
-  }
-  /* .manifesto and .brands are left with their original dark backgrounds */
 </style>
 </head>
 <body>
 
+<div class="dark-spotlight" id="darkSpotlight"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
@@ -664,15 +659,12 @@
 <script>
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
-
-  document.addEventListener('mousemove', e => {
-    document.body.style.setProperty('--x', e.clientX + 'px');
-    document.body.style.setProperty('--y', e.clientY + 'px');
-  });
-
+  const spotlight = document.getElementById('darkSpotlight');
   document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px';
     ring.style.left = e.clientX+'px'; ring.style.top = e.clientY+'px';
+    spotlight.style.setProperty('--x', e.clientX + 'px');
+    spotlight.style.setProperty('--y', e.clientY + 'px');
   });
   document.querySelectorAll('a,button,.eco-card,.tc,.cc,.bo,.sc').forEach(el => {
     el.addEventListener('mouseenter', () => { ring.style.width='52px'; ring.style.height='52px'; cursor.style.transform='translate(-50%,-50%) scale(0.4)'; });
