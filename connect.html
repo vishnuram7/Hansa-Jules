@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect — Hansa Entertainment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#5B7EC5;--blue-dark:#3D5EA0;--blue-light:#EEF2FA;--blue-xlight:#F5F8FF;
+    --teal:#3DAABB;--green:#6BBF5E;--yellow:#F5C027;--orange:#E8834A;
+    --grey-text:#6B7280;--ink:#1A1D2E;--ink-soft:#3E4258;
+    --white:#FFFFFF;--off-white:#F7F9FC;--border:#E5EAF3;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;cursor:none}
+
+  /* CURSOR */
+  .cursor{width:8px;height:8px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s}
+  .cursor-ring{width:30px;height:30px;border:1.5px solid rgba(91,126,197,0.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.22s ease}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:70px;box-shadow:0 2px 20px rgba(91,126,197,0.07)}
+  .nav-logo img{height:42px;display:block}
+  .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+  .nav-links a{text-decoration:none;font-size:0.82rem;font-weight:500;color:var(--ink-soft);transition:color 0.2s;position:relative;padding-bottom:2px}
+  .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;border-radius:2px}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-cta{background:var(--blue)!important;color:var(--white)!important;padding:8px 22px;border-radius:6px;font-weight:600!important;cursor:none}
+  .nav-cta::after{display:none!important}
+  .nav-cta:hover{background:var(--blue-dark)!important}
+  .nav-back{display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--grey-text)!important;font-weight:500;}
+  .nav-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* PAGE HERO */
+  .page-hero{padding:130px 64px 80px;background:var(--blue-xlight);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+  .page-hero-inner{max-width:1280px;margin:0 auto}
+  .breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);margin-bottom:24px;opacity:0;animation:fadeUp 0.7s 0.1s forwards}
+  .breadcrumb a{color:var(--blue);text-decoration:none;opacity:0.6}
+  .breadcrumb span{opacity:0.4}
+  .page-title{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,68px);font-weight:700;line-height:1.07;color:var(--ink);margin-bottom:20px;opacity:0;animation:fadeUp 0.7s 0.25s forwards}
+  .page-title em{font-style:italic;color:var(--blue);font-weight:400}
+  .page-sub{font-size:1rem;line-height:1.85;color:var(--grey-text);max-width:520px;font-weight:300;opacity:0;animation:fadeUp 0.7s 0.4s forwards}
+  .hero-deco{position:absolute;border-radius:50%;pointer-events:none}
+  .hd1{width:420px;height:420px;background:radial-gradient(circle,rgba(91,126,197,0.07) 0%,transparent 70%);top:-100px;right:-60px}
+  .hd2{width:260px;height:260px;background:radial-gradient(circle,rgba(61,170,187,0.06) 0%,transparent 70%);bottom:-60px;left:40%}
+
+  /* MAIN LAYOUT */
+  .main{max-width:1280px;margin:0 auto;padding:80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+
+  /* FORM SIDE */
+  .form-wrap{}
+  .form-section-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .form-section-sub{font-size:0.88rem;color:var(--grey-text);font-weight:300;margin-bottom:36px;line-height:1.7}
+  .inquiry-tabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+  .itab{padding:8px 20px;border-radius:40px;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:1.5px solid var(--border);color:var(--grey-text);cursor:none;transition:all 0.2s;background:var(--white)}
+  .itab.active,.itab:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .form-grid .full{grid-column:1/-1}
+  .fgroup{display:flex;flex-direction:column;gap:7px}
+  .fgroup label{font-size:0.72rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-soft)}
+  .fgroup input,.fgroup select,.fgroup textarea{
+    width:100%;padding:12px 16px;
+    border:1.5px solid var(--border);border-radius:8px;
+    background:var(--white);color:var(--ink);
+    font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;
+    transition:border-color 0.2s,box-shadow 0.2s;
+    outline:none;cursor:none;
+    appearance:none;-webkit-appearance:none;
+  }
+  .fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(91,126,197,0.12);
+  }
+  .fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--border);font-weight:300}
+  .fgroup textarea{resize:vertical;min-height:120px}
+  .fgroup select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+  .form-submit{margin-top:24px}
+  .btn-submit{width:100%;padding:15px;background:var(--blue);color:var(--white);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.04em;cursor:none;transition:all 0.25s;box-shadow:0 4px 16px rgba(91,126,197,0.22)}
+  .btn-submit:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(91,126,197,0.28)}
+  .form-note{margin-top:14px;font-size:0.75rem;color:var(--grey-text);text-align:center;font-weight:300}
+
+  /* SUCCESS STATE */
+  .success-msg{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px;background:var(--blue-xlight);border:1.5px solid var(--border);border-radius:16px;min-height:400px}
+  .success-icon{width:72px;height:72px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:2rem}
+  .success-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:12px}
+  .success-sub{font-size:0.9rem;color:var(--grey-text);font-weight:300;line-height:1.7;max-width:320px}
+
+  /* INFO SIDE */
+  .info-side{}
+  .info-card{background:var(--off-white);border:1.5px solid var(--border);border-radius:16px;padding:40px;margin-bottom:20px}
+  .info-card-title{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:20px;display:flex;align-items:center;gap:9px}
+  .info-card-title::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:2px;display:block}
+  .address-block{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+  .addr-icon{width:44px;height:44px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .addr-title{font-size:0.8rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .addr-text{font-size:0.85rem;color:var(--grey-text);font-weight:300;line-height:1.7}
+  .addr-link{font-size:0.78rem;color:var(--blue);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:5px;margin-top:6px;transition:color 0.2s}
+  .addr-link:hover{color:var(--blue-dark)}
+  .addr-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* MAP EMBED */
+  .map-wrap{border-radius:12px;overflow:hidden;border:1.5px solid var(--border);height:280px}
+  .map-wrap iframe{width:100%;height:100%;border:none;display:block}
+
+  /* CONNECT OPTIONS */
+  .connect-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .co{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s;cursor:none}
+  .co:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(91,126,197,0.1);transform:translateY(-2px)}
+  .co-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .co-label{font-size:0.68rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-text);margin-bottom:2px}
+  .co-val{font-size:0.82rem;font-weight:600;color:var(--ink)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+  /* FOOTER STRIP */
+  .footer-strip{background:var(--off-white);border-top:1px solid var(--border);padding:28px 64px;display:flex;justify-content:space-between;align-items:center}
+  .fs-copy{font-size:0.73rem;color:var(--grey-text)}
+  .fs-rk{display:flex;align-items:center;gap:8px;font-size:0.7rem;color:var(--grey-text);font-weight:500}
+  .fs-rk::before{content:'';display:block;width:16px;height:2px;background:var(--blue);border-radius:2px}
+
+  @media(max-width:1024px){
+    nav{padding:0 32px}
+    .page-hero{padding:110px 40px 64px}
+    .main{padding:60px 40px;grid-template-columns:1fr;gap:56px}
+    .footer-strip{padding:24px 40px}
+  }
+  @media(max-width:640px){
+    nav{padding:0 20px}
+    .nav-links li:not(:last-child):not(:first-child){display:none}
+    .page-hero{padding:96px 20px 52px}
+    .main{padding:44px 20px}
+    .form-grid{grid-template-columns:1fr}
+    .connect-opts{grid-template-columns:1fr}
+    .footer-strip{padding:20px;flex-direction:column;gap:8px;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://vishnuram7.github.io/hansaentertainment/" class="nav-logo"><img src="https://cdn.imgchest.com/files/a77d9e791b70.png" alt="Hansa Entertainment"></a>
+  <ul class="nav-links">
+    <li><a href="https://vishnuram7.github.io/hansaentertainment/" class="nav-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Home</a></li>
+    <li><a href="https://vishnuram7.github.io/hansaentertainment/#ecosystem">Stories</a></li>
+    <li><a href="https://vishnuram7.github.io/hansaentertainment/#team">Team</a></li>
+    <li><a href="https://vishnuram7.github.io/hansaentertainment/join.html">Join Universe</a></li>
+    <li><a href="https://vishnuram7.github.io/hansaentertainment/connect.html" class="nav-cta">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-deco hd1"></div>
+  <div class="hero-deco hd2"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="https://vishnuram7.github.io/hansaentertainment/">Home</a><span>/</span>Connect</div>
+    <h1 class="page-title">Let's Build<br><em>Something Together</em></h1>
+    <p class="page-sub">Whether you're a brand, a filmmaker, a platform, or just someone with a story — we'd love to hear from you. Tell us what you have in mind.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div style="background:var(--white)">
+<div class="main">
+
+  <!-- FORM -->
+  <div class="form-wrap reveal">
+    <h2 class="form-section-title">Send us a message</h2>
+    <p class="form-section-sub">We read every message. You'll hear from us within 2 business days.</p>
+
+    <div class="inquiry-tabs" id="tabs">
+      <button class="itab active" data-type="general">General Inquiry</button>
+      <button class="itab" data-type="brand">Brand Partnership</button>
+      <button class="itab" data-type="pitch">Pitch a Project</button>
+      <button class="itab" data-type="press">Press &amp; Media</button>
+    </div>
+
+    <form id="contactForm">
+      <div class="form-grid">
+        <div class="fgroup">
+          <label>First Name *</label>
+          <input type="text" name="firstName" placeholder="Arun" required>
+        </div>
+        <div class="fgroup">
+          <label>Last Name *</label>
+          <input type="text" name="lastName" placeholder="Kumar" required>
+        </div>
+        <div class="fgroup">
+          <label>Email Address *</label>
+          <input type="email" name="email" placeholder="arun@example.com" required>
+        </div>
+        <div class="fgroup">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="fgroup full">
+          <label>Organisation / Company</label>
+          <input type="text" name="org" placeholder="Your company or project name">
+        </div>
+        <div class="fgroup full" id="subjectGroup">
+          <label>Subject *</label>
+          <input type="text" name="subject" id="subjectField" placeholder="What's this about?" required>
+        </div>
+        <div class="fgroup full" id="budgetGroup" style="display:none">
+          <label>Approximate Budget</label>
+          <select name="budget">
+            <option value="" disabled selected>Select a range</option>
+            <option>Under ₹10 Lakhs</option>
+            <option>₹10L – ₹50L</option>
+            <option>₹50L – ₹1 Crore</option>
+            <option>₹1 Crore +</option>
+            <option>Let's discuss</option>
+          </select>
+        </div>
+        <div class="fgroup full">
+          <label>Your Message *</label>
+          <textarea name="message" id="messageField" placeholder="Tell us what you have in mind..." required></textarea>
+        </div>
+        <div class="fgroup full">
+          <label>How did you hear about us?</label>
+          <select name="source">
+            <option value="" disabled selected>Select an option</option>
+            <option>Social Media</option>
+            <option>Search Engine</option>
+            <option>Referral / Word of Mouth</option>
+            <option>Industry Event</option>
+            <option>Press / Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </div>
+      <p class="form-note">🔒 Your information is safe with us. We never share your details.</p>
+    </form>
+
+    <!-- Success -->
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Message Received!</div>
+      <p class="success-sub">Thank you for reaching out. Our team will get back to you within 2 business days.</p>
+    </div>
+  </div>
+
+  <!-- INFO SIDE -->
+  <div class="info-side reveal">
+
+    <!-- Address + Map -->
+    <div class="info-card">
+      <div class="info-card-title">Our Studio</div>
+      <div class="address-block">
+        <div class="addr-icon">📍</div>
+        <div>
+          <div class="addr-title">Hansa Entertainment</div>
+          <div class="addr-text">19, Wheatcrofts Road<br>Nungambakkam<br>Chennai, Tamil Nadu 600034</div>
+          <a href="https://maps.google.com/?q=13.064872,80.242710" target="_blank" class="addr-link">
+            Get Directions
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d485.4!2d80.24271039999999!3d13.064872399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDAzJzUzLjUiTiA4MMKwMTQnMzMuOCJF!5e0!3m2!1sen!2sin!4v1234567890!5m2!1sen!2sin&markers=color:blue|13.064872,80.242710"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Hansa Entertainment Location">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Connect Options -->
+    <div class="info-card">
+      <div class="info-card-title">Reach Out Directly</div>
+      <div class="connect-opts">
+        <a href="mailto:hello@hansaentertainment.com" class="co">
+          <div class="co-icon" style="background:rgba(91,126,197,0.1)">✉️</div>
+          <div><div class="co-label">Email</div><div class="co-val">hello@hansa.in</div></div>
+        </a>
+        <a href="tel:+914400000000" class="co">
+          <div class="co-icon" style="background:rgba(61,170,187,0.1)">📞</div>
+          <div><div class="co-label">Phone</div><div class="co-val">+91 44 0000 0000</div></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="co">
+          <div class="co-icon" style="background:rgba(232,131,74,0.1)">📸</div>
+          <div><div class="co-label">Instagram</div><div class="co-val">@hansaentertain</div></div>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="co">
+          <div class="co-icon" style="background:rgba(107,191,94,0.1)">💼</div>
+          <div><div class="co-label">LinkedIn</div><div class="co-val">Hansa Entertainment</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="info-card" style="background:var(--ink);border-color:transparent">
+      <div class="info-card-title" style="color:var(--yellow)">
+        <span style="background:var(--yellow);display:block;width:20px;height:2px;border-radius:2px"></span>
+        Are you a Creator?
+      </div>
+      <p style="font-size:0.88rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.75;margin-bottom:22px">Writers, filmmakers, actors and digital creators — we have a dedicated path for you. Share your portfolio and let's explore together.</p>
+      <a href="https://vishnuram7.github.io/hansaentertainment/join.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);padding:12px 24px;border-radius:6px;font-size:0.82rem;font-weight:700;text-decoration:none;transition:all 0.2s;cursor:none">
+        Join the Universe →
+      </a>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- FOOTER STRIP -->
+<div class="footer-strip">
+  <p class="fs-copy">&copy; 2026 Hansa Entertainment. All rights reserved.</p></div>
+
+<script>
+  // Cursor
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'});
+  document.querySelectorAll('a,button,input,select,textarea,.co').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';cursor.style.transform='translate(-50%,-50%) scale(0.4)'});
+    el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';cursor.style.transform='translate(-50%,-50%) scale(1)'});
+  });
+
+  // Reveal
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*120)});
+  },{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // Tabs
+  const tabs=document.querySelectorAll('.itab');
+  const subjectField=document.getElementById('subjectField');
+  const messageField=document.getElementById('messageField');
+  const budgetGroup=document.getElementById('budgetGroup');
+  const placeholders={
+    general:{subject:'What\'s this about?',message:'Tell us what you have in mind...'},
+    brand:{subject:'Brand partnership opportunity',message:'Tell us about your brand and what kind of content partnership you\'re looking for...'},
+    pitch:{subject:'Project pitch — [Your Project Name]',message:'Give us a brief — the story, format, language, and what you need from us...'},
+    press:{subject:'Press inquiry',message:'Publication name, story angle, and deadline if applicable...'},
+  };
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const type=tab.dataset.type;
+      subjectField.placeholder=placeholders[type].subject;
+      messageField.placeholder=placeholders[type].message;
+      budgetGroup.style.display=(type==='brand'||type==='pitch')?'flex':'none';
+    });
+  });
+
+  // Form submit
+  document.getElementById('contactForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    document.getElementById('contactForm').style.display='none';
+    const sm=document.getElementById('successMsg');
+    sm.style.display='flex';
+    sm.style.animation='fadeUp 0.5s ease forwards';
+  });
+</script>
+</body>
+</html>
