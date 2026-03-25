@@ -295,6 +295,8 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
+<img src="bird.png" id="flying-bird" alt="Flying Bird" style="position: fixed; z-index: 9999; pointer-events: none; width: 120px; height: auto; top: -200px; left: 50%; transform: translateX(-50%); transition: opacity 0.5s;" />
+
 <!-- NAV -->
 <nav id="navbar">
   <a href="#" class="nav-logo"><img src="https://cdn.imgchest.com/files/a77d9e791b70.png" alt="Hansa Entertainment"></a>
@@ -638,6 +640,8 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script>
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
@@ -656,6 +660,71 @@
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
   });
+
+  // BIRD FLYING LOGIC
+  gsap.registerPlugin(ScrollTrigger);
+  const bird = document.getElementById('flying-bird');
+
+  // Define target states per section
+  // Note: the transform origin defaults to center, so rotations and scaleX work naturally.
+  // x, y are relative to viewport (vh, vw or pixels) since bird is position: fixed.
+  // Using percentage or fixed vw/vh coordinates to keep it responsive.
+  const birdPositions = {
+    hero: { x: '15vw', y: '25vh', rotation: 10, scaleX: 1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    ecosystem: { x: '80vw', y: '15vh', rotation: -15, scaleX: -1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    manifesto: { x: '20vw', y: '60vh', rotation: 5, scaleX: 1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    legacy: { x: '70vw', y: '30vh', rotation: -5, scaleX: -1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    team: { x: '10vw', y: '40vh', rotation: 15, scaleX: 1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    creators: { x: '75vw', y: '20vh', rotation: -10, scaleX: -1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    brands: { x: '25vw', y: '55vh', rotation: 5, scaleX: 1, duration: 1.5, ease: "power2.inOut", opacity: 1 },
+    philosophy: { x: '50vw', y: '10vh', rotation: 0, scaleX: 1, duration: 1.5, ease: "power2.inOut", opacity: 1 }
+  };
+
+  function moveBird(targetState) {
+    // Overriding left/top to avoid conflicts with fixed positioning and GSAP transforms
+    gsap.to(bird, {
+      left: 0,
+      top: 0,
+      x: targetState.x,
+      y: targetState.y,
+      rotation: targetState.rotation,
+      scaleX: targetState.scaleX,
+      opacity: targetState.opacity,
+      duration: targetState.duration,
+      ease: targetState.ease
+    });
+  }
+
+  // Setup triggers for each section
+  const sections = [
+    { id: '.hero', pos: birdPositions.hero },
+    { id: '#ecosystem', pos: birdPositions.ecosystem },
+    { id: '#manifesto', pos: birdPositions.manifesto },
+    { id: '#legacy', pos: birdPositions.legacy },
+    { id: '#team', pos: birdPositions.team },
+    { id: '#creators', pos: birdPositions.creators },
+    { id: '#brands', pos: birdPositions.brands },
+    { id: '.philosophy', pos: birdPositions.philosophy }
+  ];
+
+  sections.forEach((sec, index) => {
+    ScrollTrigger.create({
+      trigger: sec.id,
+      start: "top center", // Trigger when the top of the section hits the center of the viewport
+      end: "bottom center",
+      onEnter: () => moveBird(sec.pos),
+      onEnterBack: () => moveBird(sec.pos)
+    });
+  });
+
+  // Initial position off-screen before JS kicks in
+  gsap.set(bird, { x: '50vw', y: '-20vh', left: 0, top: 0, opacity: 0 });
+
+  // Kick off the first animation shortly after load, or let ScrollTrigger handle it if we are already in hero.
+  setTimeout(() => {
+    moveBird(birdPositions.hero);
+  }, 500);
+
 </script>
 </body>
 </html>
