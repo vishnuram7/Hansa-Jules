@@ -28,23 +28,6 @@
   html{scroll-behavior:smooth}
   body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;cursor:none}
 
-  /* DARK SPOTLIGHT */
-  .dark-spotlight {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: white;
-    mix-blend-mode: difference;
-    pointer-events: none;
-    z-index: 9997; /* Just below cursor ring */
-    --x: 50%;
-    --y: 50%;
-    -webkit-mask-image: radial-gradient(circle 120px at var(--x) var(--y), rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
-    mask-image: radial-gradient(circle 120px at var(--x) var(--y), rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
-  }
-
   /* CURSOR */
   .cursor{width:8px;height:8px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s}
   .cursor-ring{width:30px;height:30px;border:1.5px solid rgba(91,126,197,0.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.22s ease}
@@ -305,11 +288,28 @@
     .tdiv{display:none}
     .br-btns{flex-direction:column}
   }
+
+  /* Particle Text Effect */
+  .particle-char {
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease;
+    transform-origin: center center;
+    position: relative;
+    pointer-events: none;
+  }
+  .particle-hover-container {
+    cursor: default;
+  }
+  .particle-hover-container:hover .particle-char {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(var(--s));
+    opacity: var(--op);
+    filter: blur(var(--blur));
+  }
+
 </style>
 </head>
 <body>
 
-<div class="dark-spotlight" id="darkSpotlight"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
@@ -659,12 +659,9 @@
 <script>
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
-  const spotlight = document.getElementById('darkSpotlight');
   document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px';
     ring.style.left = e.clientX+'px'; ring.style.top = e.clientY+'px';
-    spotlight.style.setProperty('--x', e.clientX + 'px');
-    spotlight.style.setProperty('--y', e.clientY + 'px');
   });
   const magneticElements = document.querySelectorAll('a, button, .nav-logo img, .eco-card, .tc, .cc, .bo, .sc, .otag, .btn-blue, .btn-outline, .btn-w, .btn-ow');
 
@@ -697,6 +694,54 @@
       el.style.transform = `translate(${xPull}px, ${yPull}px)`;
     });
   });
+
+  // Particle Text Effect Logic
+  function makeParticles(el) {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      const textNodes = [];
+      while (node = walk.nextNode()) {
+          if (node.nodeValue.trim() !== '') {
+              textNodes.push(node);
+          }
+      }
+
+      textNodes.forEach(textNode => {
+          const text = textNode.nodeValue;
+          const fragment = document.createDocumentFragment();
+          for (let i = 0; i < text.length; i++) {
+              const char = text[i];
+              if (char === ' ') {
+                  // Use non-breaking space or preserve space to keep layout intact
+                  const space = document.createTextNode(' ');
+                  fragment.appendChild(space);
+              } else {
+                  const span = document.createElement('span');
+                  span.className = 'particle-char';
+                  span.innerText = char;
+                  const tx = (Math.random() - 0.5) * 200;
+                  const ty = (Math.random() - 0.5) * 200;
+                  const rot = (Math.random() - 0.5) * 120;
+                  const s = Math.random() * 1.5 + 0.2;
+                  const op = Math.random() * 0.5 + 0.1;
+                  const blur = Math.random() * 4;
+                  span.style.setProperty('--tx', tx + 'px');
+                  span.style.setProperty('--ty', ty + 'px');
+                  span.style.setProperty('--rot', rot + 'deg');
+                  span.style.setProperty('--s', s);
+                  span.style.setProperty('--op', op);
+                  span.style.setProperty('--blur', blur + 'px');
+                  fragment.appendChild(span);
+              }
+          }
+          textNode.parentNode.replaceChild(fragment, textNode);
+      });
+
+      el.classList.add('particle-hover-container');
+  }
+
+  document.querySelectorAll('.hero-title, .s-title, .fc-title').forEach(makeParticles);
+
   const obs = new IntersectionObserver(entries => {
     entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),(i%5)*90); });
   }, { threshold: 0.1, rootMargin:'0px 0px -36px 0px' });
