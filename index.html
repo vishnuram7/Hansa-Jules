@@ -35,9 +35,9 @@
   /* NAV */
   nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:84px;transition:box-shadow 0.3s}
   nav.scrolled{box-shadow:0 2px 20px rgba(91,126,197,0.09)}
-  .nav-logo img{height:74px;display:block;transition:transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)}
+  .nav-logo img{height:74px;display:block}
   .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
-  .nav-links a{text-decoration:none;font-size:1rem;font-weight:500;color:var(--ink-soft);letter-spacing:0.01em;transition:color 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);position:relative;padding-bottom:2px;display:inline-block}
+  .nav-links a{text-decoration:none;font-size:1rem;font-weight:500;color:var(--ink-soft);letter-spacing:0.01em;transition:color 0.2s;position:relative;padding-bottom:2px}
   .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;border-radius:2px}
   .nav-links a:hover{color:var(--blue)}
   .nav-links a:hover::after{transform:scaleX(1)}
@@ -50,14 +50,14 @@
   .hero-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;max-width:1280px;margin:0 auto}
   .hero-badge{display:inline-flex;align-items:center;gap:9px;background:var(--blue-light);color:var(--blue-dark);font-size:0.95rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;padding:9px 20px;border-radius:40px;margin-bottom:28px;border:1px solid rgba(91,126,197,0.18);opacity:0;animation:fadeUp 0.8s 0.15s forwards}
   .badge-dot{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:blink 2s infinite}
-  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,5.8vw,88px);font-weight:700;line-height:1.08;color:var(--ink);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,5.8vw,88px);font-weight:700;line-height:1.08;color:var(--ink);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.3s forwards;position:relative;display:inline-block}
   .hero-title em{font-style:italic;color:var(--blue);font-weight:400}
   .hero-sub{font-size:1.2rem;line-height:1.85;color:var(--grey-text);max-width:500px;margin-bottom:40px;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.45s forwards}
   .hero-sub strong{color:var(--ink-soft);font-weight:600}
   .hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.6s forwards}
-  .btn-blue{background:var(--blue);color:var(--white);padding:15px 34px;border-radius:6px;font-size:1rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none;box-shadow:0 4px 16px rgba(91,126,197,0.22);border:2px solid var(--blue);display:inline-block}
-  .btn-blue:hover{background:var(--blue-dark);border-color:var(--blue-dark);box-shadow:0 8px 24px rgba(91,126,197,0.28)}
-  .btn-outline{background:transparent;color:var(--blue);padding:15px 34px;border-radius:6px;font-size:1rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none;border:2px solid rgba(91,126,197,0.35);display:inline-block}
+  .btn-blue{background:var(--blue);color:var(--white);padding:15px 34px;border-radius:6px;font-size:1rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;transition:all 0.25s;cursor:none;box-shadow:0 4px 16px rgba(91,126,197,0.22);border:2px solid var(--blue)}
+  .btn-blue:hover{background:var(--blue-dark);border-color:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(91,126,197,0.28)}
+  .btn-outline{background:transparent;color:var(--blue);padding:15px 34px;border-radius:6px;font-size:1rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;transition:all 0.25s;cursor:none;border:2px solid rgba(91,126,197,0.35)}
   .btn-outline:hover{background:var(--blue-light);border-color:var(--blue)}
 
   /* HERO VISUAL */
@@ -65,7 +65,7 @@
   .hero-orb{width:440px;height:440px;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,rgba(91,126,197,0.10) 0%,rgba(61,170,187,0.06) 50%,rgba(245,192,39,0.04) 80%,transparent 100%);position:relative;display:flex;align-items:center;justify-content:center}
   .hero-orb-core{width:290px;height:290px;border-radius:50%;background:var(--blue-xlight);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border)}
   .hero-orb-core img{width:220px;animation:float 4s ease-in-out infinite}
-  .otag{position:absolute;background:var(--white);border:1.5px solid var(--border);border-radius:40px;padding:9px 18px;font-size:0.9rem;font-weight:600;color:var(--ink-soft);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.06);display:flex;align-items:center;gap:8px;transition:transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)}
+  .otag{position:absolute;background:var(--white);border:1.5px solid var(--border);border-radius:40px;padding:9px 18px;font-size:0.9rem;font-weight:600;color:var(--ink-soft);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.06);display:flex;align-items:center;gap:8px}
   .otag-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
   .otag:nth-child(1){top:28px;left:-20px}
   .otag:nth-child(2){top:28px;right:-36px}
@@ -96,9 +96,9 @@
   .ecosystem{background:var(--white)}
   .eco-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:56px}
   .eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .eco-card{border:1.5px solid var(--border);border-radius:16px;padding:44px 38px;background:var(--white);position:relative;overflow:hidden;transition:box-shadow 0.3s,transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),border-color 0.3s;cursor:none}
+  .eco-card{border:1.5px solid var(--border);border-radius:16px;padding:44px 38px;background:var(--white);position:relative;overflow:hidden;transition:box-shadow 0.3s,transform 0.3s,border-color 0.3s;cursor:none}
   .eco-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,var(--blue));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
-  .eco-card:hover{box-shadow:0 14px 40px rgba(91,126,197,0.1);border-color:transparent}
+  .eco-card:hover{box-shadow:0 14px 40px rgba(91,126,197,0.1);transform:translateY(-4px);border-color:transparent}
   .eco-card:hover::before{transform:scaleX(1)}
   .eco-ghost{position:absolute;top:20px;right:24px;font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:700;color:var(--border);line-height:1}
   .eco-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:22px;background:var(--ib,var(--blue-light))}
@@ -130,17 +130,17 @@
   .legacy-body p{font-size:1.1rem;line-height:1.9;color:var(--grey-text);font-weight:300;margin-bottom:18px}
   .legacy-body p strong{color:var(--ink-soft);font-weight:600}
   .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .sc{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:36px 28px;text-align:center;transition:box-shadow 0.3s,transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none}
-  .sc:hover{box-shadow:0 8px 26px rgba(91,126,197,0.09)}
+  .sc{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:36px 28px;text-align:center;transition:box-shadow 0.3s,transform 0.3s;cursor:none}
+  .sc:hover{box-shadow:0 8px 26px rgba(91,126,197,0.09);transform:translateY(-3px)}
   .sc-n{font-family:'Playfair Display',serif;font-size:3.4rem;font-weight:700;color:var(--blue);line-height:1;margin-bottom:8px}
   .sc-l{font-size:0.88rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey-text)}
 
   /* TEAM */
   .team{background:var(--white)}
   .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-  .tc{border:1.5px solid var(--border);border-radius:16px;padding:48px 40px;background:var(--white);transition:box-shadow 0.3s,transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none;position:relative;overflow:hidden}
+  .tc{border:1.5px solid var(--border);border-radius:16px;padding:48px 40px;background:var(--white);transition:box-shadow 0.3s,transform 0.3s;cursor:none;position:relative;overflow:hidden}
   .tc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ca,var(--blue));transform:scaleX(0);transform-origin:left;transition:transform 0.45s}
-  .tc:hover{box-shadow:0 14px 44px rgba(91,126,197,0.1)}
+  .tc:hover{box-shadow:0 14px 44px rgba(91,126,197,0.1);transform:translateY(-4px)}
   .tc:hover::after{transform:scaleX(1)}
   .ta{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--white);margin-bottom:28px;flex-shrink:0}
   .tn{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--ink);margin-bottom:8px}
@@ -169,9 +169,9 @@
   .creators{background:var(--off-white)}
   .cr-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:56px}
   .cr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .cc{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:44px 28px;text-align:center;transition:box-shadow 0.3s,transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none;position:relative;overflow:hidden}
+  .cc{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:44px 28px;text-align:center;transition:box-shadow 0.3s,transform 0.3s;cursor:none;position:relative;overflow:hidden}
   .cc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--cc,var(--blue));transform:scaleX(0);transform-origin:center;transition:transform 0.4s}
-  .cc:hover{box-shadow:0 12px 34px rgba(91,126,197,0.09)}
+  .cc:hover{box-shadow:0 12px 34px rgba(91,126,197,0.09);transform:translateY(-4px)}
   .cc:hover::after{transform:scaleX(1)}
   .cc-em{font-size:2.8rem;margin-bottom:20px;display:block}
   .cc-name{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:6px}
@@ -189,13 +189,13 @@
   .br-italic{font-family:'Playfair Display',serif;font-size:clamp(22px,2.4vw,34px);font-weight:400;font-style:italic;color:rgba(255,255,255,0.65);line-height:1.55;margin-bottom:18px}
   .br-body{font-size:1.05rem;line-height:1.88;color:rgba(255,255,255,0.4);font-weight:300}
   .br-btns{display:flex;gap:14px;margin-top:32px}
-  .btn-w{background:var(--white);color:var(--ink);padding:14px 32px;border-radius:6px;font-size:1rem;font-weight:700;letter-spacing:0.03em;text-decoration:none;transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none;display:inline-block}
+  .btn-w{background:var(--white);color:var(--ink);padding:14px 32px;border-radius:6px;font-size:1rem;font-weight:700;letter-spacing:0.03em;text-decoration:none;transition:all 0.2s;cursor:none}
   .btn-w:hover{background:var(--off-white)}
-  .btn-ow{background:transparent;color:rgba(255,255,255,0.65);padding:14px 32px;border-radius:6px;font-size:1rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;border:1.5px solid rgba(255,255,255,0.18);transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none;display:inline-block}
+  .btn-ow{background:transparent;color:rgba(255,255,255,0.65);padding:14px 32px;border-radius:6px;font-size:1rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;border:1.5px solid rgba(255,255,255,0.18);transition:all 0.2s;cursor:none}
   .btn-ow:hover{border-color:rgba(255,255,255,0.45);color:var(--white)}
   .bo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .bo{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:44px 34px;transition:background 0.3s,border-color 0.3s,transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);cursor:none}
-  .bo:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.16)}
+  .bo{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:44px 34px;transition:background 0.3s,border-color 0.3s,transform 0.3s;cursor:none}
+  .bo:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.16);transform:translateY(-4px)}
   .bo-icon{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:26px}
   .bo-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:14px}
   .bo-desc{font-size:1rem;line-height:1.82;color:rgba(255,255,255,0.4);font-weight:300}
@@ -288,24 +288,6 @@
     .tdiv{display:none}
     .br-btns{flex-direction:column}
   }
-
-  /* Particle Text Effect */
-  .particle-char {
-    display: inline-block;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease;
-    transform-origin: center center;
-    position: relative;
-    pointer-events: none;
-  }
-  .particle-hover-container {
-    cursor: default;
-  }
-  .particle-hover-container:hover .particle-char {
-    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(var(--s));
-    opacity: var(--op);
-    filter: blur(var(--blur));
-  }
-
 </style>
 </head>
 <body>
@@ -333,7 +315,7 @@
   <div class="hero-shape hs2"></div>
   <div class="hero-wrap">
     <div>
-      <h1 class="hero-title">Stories<br>Across <em>Screens</em></h1>
+      <h1 class="hero-title" id="particle-hero-title">Stories<br>Across <em>Screens</em><canvas id="particle-canvas" style="position:absolute;top:0;left:0;pointer-events:none;"></canvas></h1>
       <p class="hero-sub">A multi-format production house with the narrative depth of traditional cinema & agility of digital-first platforms. Four formats. One unified vision.</p>
       <div class="hero-btns">
         <a href="#ecosystem" class="btn-blue">Explore Story System</a>
@@ -663,85 +645,10 @@
     cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px';
     ring.style.left = e.clientX+'px'; ring.style.top = e.clientY+'px';
   });
-  const magneticElements = document.querySelectorAll('a, button, .nav-logo img, .eco-card, .tc, .cc, .bo, .sc, .otag, .btn-blue, .btn-outline, .btn-w, .btn-ow');
-
-  magneticElements.forEach(el => {
-    // Hover cursor effect
-    el.addEventListener('mouseenter', () => {
-      ring.style.width='52px';
-      ring.style.height='52px';
-      cursor.style.transform='translate(-50%,-50%) scale(0.4)';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width='30px';
-      ring.style.height='30px';
-      cursor.style.transform='translate(-50%,-50%) scale(1)';
-
-      // Reset magnetic pull
-      el.style.transform = 'translate(0px, 0px)';
-    });
-
-    // Magnetic pull effect
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      // Adjust the multiplier (0.3) to change the strength of the magnetic pull
-      const xPull = x * 0.3;
-      const yPull = y * 0.3;
-
-      el.style.transform = `translate(${xPull}px, ${yPull}px)`;
-    });
+  document.querySelectorAll('a,button,.eco-card,.tc,.cc,.bo,.sc').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width='52px'; ring.style.height='52px'; cursor.style.transform='translate(-50%,-50%) scale(0.4)'; });
+    el.addEventListener('mouseleave', () => { ring.style.width='30px'; ring.style.height='30px'; cursor.style.transform='translate(-50%,-50%) scale(1)'; });
   });
-
-  // Particle Text Effect Logic
-  function makeParticles(el) {
-      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-      let node;
-      const textNodes = [];
-      while (node = walk.nextNode()) {
-          if (node.nodeValue.trim() !== '') {
-              textNodes.push(node);
-          }
-      }
-
-      textNodes.forEach(textNode => {
-          const text = textNode.nodeValue;
-          const fragment = document.createDocumentFragment();
-          for (let i = 0; i < text.length; i++) {
-              const char = text[i];
-              if (char === ' ') {
-                  // Use non-breaking space or preserve space to keep layout intact
-                  const space = document.createTextNode(' ');
-                  fragment.appendChild(space);
-              } else {
-                  const span = document.createElement('span');
-                  span.className = 'particle-char';
-                  span.innerText = char;
-                  const tx = (Math.random() - 0.5) * 200;
-                  const ty = (Math.random() - 0.5) * 200;
-                  const rot = (Math.random() - 0.5) * 120;
-                  const s = Math.random() * 1.5 + 0.2;
-                  const op = Math.random() * 0.5 + 0.1;
-                  const blur = Math.random() * 4;
-                  span.style.setProperty('--tx', tx + 'px');
-                  span.style.setProperty('--ty', ty + 'px');
-                  span.style.setProperty('--rot', rot + 'deg');
-                  span.style.setProperty('--s', s);
-                  span.style.setProperty('--op', op);
-                  span.style.setProperty('--blur', blur + 'px');
-                  fragment.appendChild(span);
-              }
-          }
-          textNode.parentNode.replaceChild(fragment, textNode);
-      });
-
-      el.classList.add('particle-hover-container');
-  }
-
-  document.querySelectorAll('.hero-title, .s-title, .fc-title').forEach(makeParticles);
-
   const obs = new IntersectionObserver(entries => {
     entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),(i%5)*90); });
   }, { threshold: 0.1, rootMargin:'0px 0px -36px 0px' });
@@ -749,6 +656,122 @@
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
   });
+
+  // Particle Text Effect
+  function initParticles() {
+    const title = document.getElementById('particle-hero-title');
+    const canvas = document.getElementById('particle-canvas');
+    if(!title || !canvas) return;
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    let particles = [];
+    let animationFrameId;
+
+    function setupCanvas() {
+      const rect = title.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // hide original text visually but keep structural presence
+      title.style.color = 'transparent';
+      const em = title.querySelector('em');
+      if (em) em.style.color = 'transparent';
+
+      const style = window.getComputedStyle(title);
+      const fontSize = parseFloat(style.fontSize);
+      const lineHeight = parseFloat(style.lineHeight) || (fontSize * 1.08);
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = canvas.width;
+      offCanvas.height = canvas.height;
+      const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+      offCtx.textBaseline = 'top';
+
+      offCtx.font = `700 ${fontSize}px "Playfair Display", serif`;
+      offCtx.fillStyle = '#111827';
+      offCtx.fillText('Stories', 0, 0);
+
+      offCtx.fillText('Across ', 0, lineHeight);
+      const acrossWidth = offCtx.measureText('Across ').width;
+
+      offCtx.font = `italic 400 ${fontSize}px "Playfair Display", serif`;
+      offCtx.fillStyle = '#3D69C5';
+      offCtx.fillText('Screens', acrossWidth, lineHeight);
+
+      const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+      particles = [];
+
+      for (let y = 0; y < canvas.height; y += 3) {
+        for (let x = 0; x < canvas.width; x += 3) {
+          const i = (y * canvas.width + x) * 4;
+          const alpha = imgData[i + 3];
+          if (alpha > 128) {
+            const r = imgData[i];
+            const g = imgData[i+1];
+            const b = imgData[i+2];
+            particles.push({
+              x: x, y: y, baseX: x, baseY: y,
+              color: `rgb(${r},${g},${b})`, vx: 0, vy: 0
+            });
+          }
+        }
+      }
+    }
+
+    let pMouse = { x: -1000, y: -1000, radius: 40 };
+    window.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      pMouse.x = e.clientX - rect.left;
+      pMouse.y = e.clientY - rect.top;
+    });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particles) {
+        let dx = pMouse.x - p.x;
+        let dy = pMouse.y - p.y;
+        let dist = Math.sqrt(dx*dx + dy*dy);
+
+        let force = 0;
+        if (dist < pMouse.radius) {
+          force = (pMouse.radius - dist) / pMouse.radius;
+          let angle = Math.atan2(dy, dx);
+          p.vx -= Math.cos(angle) * force * 10;
+          p.vy -= Math.sin(angle) * force * 10;
+        }
+
+        p.vx += (p.baseX - p.x) * 0.1;
+        p.vy += (p.baseY - p.y) * 0.1;
+        p.vx *= 0.8;
+        p.vy *= 0.8;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 2.5, 2.5);
+      }
+      animationFrameId = requestAnimationFrame(animateParticles);
+    }
+
+    setupCanvas();
+    animateParticles();
+
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(animationFrameId);
+      setupCanvas();
+      animateParticles();
+    });
+  }
+
+  // Ensure fonts are loaded before calculating text widths
+  if (document.fonts) {
+    document.fonts.ready.then(() => {
+      setTimeout(initParticles, 100);
+    });
+  } else {
+    setTimeout(initParticles, 500);
+  }
 </script>
 </body>
 </html>
