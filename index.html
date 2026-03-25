@@ -26,7 +26,7 @@
   }
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;cursor:none}
+  body{background:var(--off-white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;cursor:none}
 
   /* CURSOR */
   .cursor{width:8px;height:8px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s}
@@ -46,11 +46,11 @@
   .nav-cta:hover{background:var(--blue-dark)!important;color:var(--white)!important}
 
   /* HERO */
-  .hero{min-height:100vh;display:flex;align-items:center;padding:110px 64px 80px;position:relative;overflow:hidden;background:var(--white)}
+  .hero{min-height:100vh;display:flex;align-items:center;padding:110px 64px 80px;position:relative;overflow:hidden;background:transparent}
   .hero-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;max-width:1280px;margin:0 auto}
   .hero-badge{display:inline-flex;align-items:center;gap:9px;background:var(--blue-light);color:var(--blue-dark);font-size:0.95rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;padding:9px 20px;border-radius:40px;margin-bottom:28px;border:1px solid rgba(91,126,197,0.18);opacity:0;animation:fadeUp 0.8s 0.15s forwards}
   .badge-dot{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:blink 2s infinite}
-  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,5.8vw,88px);font-weight:700;line-height:1.08;color:var(--ink);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,5.8vw,88px);font-weight:700;line-height:1.08;color:var(--ink);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.3s forwards;position:relative;display:inline-block}
   .hero-title em{font-style:italic;color:var(--blue);font-weight:400}
   .hero-sub{font-size:1.2rem;line-height:1.85;color:var(--grey-text);max-width:500px;margin-bottom:40px;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.45s forwards}
   .hero-sub strong{color:var(--ink-soft);font-weight:600}
@@ -315,7 +315,7 @@
   <div class="hero-shape hs2"></div>
   <div class="hero-wrap">
     <div>
-      <h1 class="hero-title">Stories<br>Across <em>Screens</em></h1>
+      <h1 class="hero-title" id="particle-hero-title">Stories<br>Across <em>Screens</em><canvas id="particle-canvas" style="position:absolute;top:0;left:0;pointer-events:none;"></canvas></h1>
       <p class="hero-sub">A multi-format production house with the narrative depth of traditional cinema & agility of digital-first platforms. Four formats. One unified vision.</p>
       <div class="hero-btns">
         <a href="#ecosystem" class="btn-blue">Explore Story System</a>
@@ -656,6 +656,122 @@
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
   });
+
+  // Particle Text Effect
+  function initParticles() {
+    const title = document.getElementById('particle-hero-title');
+    const canvas = document.getElementById('particle-canvas');
+    if(!title || !canvas) return;
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    let particles = [];
+    let animationFrameId;
+
+    function setupCanvas() {
+      const rect = title.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // hide original text visually but keep structural presence
+      title.style.color = 'transparent';
+      const em = title.querySelector('em');
+      if (em) em.style.color = 'transparent';
+
+      const style = window.getComputedStyle(title);
+      const fontSize = parseFloat(style.fontSize);
+      const lineHeight = parseFloat(style.lineHeight) || (fontSize * 1.08);
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = canvas.width;
+      offCanvas.height = canvas.height;
+      const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+      offCtx.textBaseline = 'top';
+
+      offCtx.font = `700 ${fontSize}px "Playfair Display", serif`;
+      offCtx.fillStyle = '#111827';
+      offCtx.fillText('Stories', 0, 0);
+
+      offCtx.fillText('Across ', 0, lineHeight);
+      const acrossWidth = offCtx.measureText('Across ').width;
+
+      offCtx.font = `italic 400 ${fontSize}px "Playfair Display", serif`;
+      offCtx.fillStyle = '#3D69C5';
+      offCtx.fillText('Screens', acrossWidth, lineHeight);
+
+      const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+      particles = [];
+
+      for (let y = 0; y < canvas.height; y += 3) {
+        for (let x = 0; x < canvas.width; x += 3) {
+          const i = (y * canvas.width + x) * 4;
+          const alpha = imgData[i + 3];
+          if (alpha > 128) {
+            const r = imgData[i];
+            const g = imgData[i+1];
+            const b = imgData[i+2];
+            particles.push({
+              x: x, y: y, baseX: x, baseY: y,
+              color: `rgb(${r},${g},${b})`, vx: 0, vy: 0
+            });
+          }
+        }
+      }
+    }
+
+    let pMouse = { x: -1000, y: -1000, radius: 40 };
+    window.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      pMouse.x = e.clientX - rect.left;
+      pMouse.y = e.clientY - rect.top;
+    });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particles) {
+        let dx = pMouse.x - p.x;
+        let dy = pMouse.y - p.y;
+        let dist = Math.sqrt(dx*dx + dy*dy);
+
+        let force = 0;
+        if (dist < pMouse.radius) {
+          force = (pMouse.radius - dist) / pMouse.radius;
+          let angle = Math.atan2(dy, dx);
+          p.vx -= Math.cos(angle) * force * 10;
+          p.vy -= Math.sin(angle) * force * 10;
+        }
+
+        p.vx += (p.baseX - p.x) * 0.1;
+        p.vy += (p.baseY - p.y) * 0.1;
+        p.vx *= 0.8;
+        p.vy *= 0.8;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 2.5, 2.5);
+      }
+      animationFrameId = requestAnimationFrame(animateParticles);
+    }
+
+    setupCanvas();
+    animateParticles();
+
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(animationFrameId);
+      setupCanvas();
+      animateParticles();
+    });
+  }
+
+  // Ensure fonts are loaded before calculating text widths
+  if (document.fonts) {
+    document.fonts.ready.then(() => {
+      setTimeout(initParticles, 100);
+    });
+  } else {
+    setTimeout(initParticles, 500);
+  }
 </script>
 </body>
 </html>
